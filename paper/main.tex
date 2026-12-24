@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\newcommand{\eps}{\varepsilon}\newcommand{\Ex}{\mathbf E}\newcommand{\Pp}{\mathbf P}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\cD}{\mathcal D}\newcommand{\ov}[1]{\overline{#1}}\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\one}{\mathbf 1}
+\newcommand{\Rt}{\widetilde R}\newcommand{\Rs}{\widetilde R^{\#}}\newcommand{\Dh}{\widehat D}\newcommand{\rh}{\hat\rho}\newcommand{\Wt}{\widetilde W}
+\DeclareMathOperator{\re}{Re}\DeclareMathOperator{\im}{Im}\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\tr}{tr}
+\emergencystretch=1.5em
+\title{Essential self-adjointness of the Bianchi I evolution operator\\in loop quantum cosmology}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the evolution operator of the Bianchi~I model in loop quantum cosmology (Ashtekar and Wilson-Ewing 2009, equation 3.35) is essentially self-adjoint on finitely supported states in the sectors $\eps=0$ (volumes $v=4,8,12,\dots$) and $\eps=2$ (volumes $v=2,6,10,\dots$). In the other sectors the printed operator fails to be symmetric at one link across $v=0$; with any bounded Hermitian coupling at that link it is essentially self-adjoint as well. The same holds for the continuous scale-invariant measure on the anisotropies. So in the sectors $\eps=0$ and $\eps=2$ the quantum evolution is unique, without a further choice.
+Ashtekar and Singh (2011) listed the question as open. Corichi and Karami (2013) stated that a general argument settles it; that argument uses only the symmetry of the matrix and the finite number of entries in each row, which is not sufficient, as the flat model with a positive cosmological constant below a critical value shows. We know of no earlier complete proof.
+
+For the discrete norm and $\eps=0,2$ we also prove: for every state, the probability of a volume larger than $R$, outside a fixed set of exceptional volumes, defined by the prime factors of nearby integers and with only $X^{o(1)}$ members up to $X$, tends to zero as $R$ grows, uniformly in internal time; and almost every fibre operator has no absolutely continuous spectrum.
+For the discrete norm the proofs use that most integers in a short interval have private prime factors, so that the anisotropies act like independent random phases; for the continuous measure the proof is a direct computation. Bianchi II and IX are not covered. The paper has not been peer reviewed.
+\end{abstract}
+
+\section{Result and scope}\label{result}
+\subsection{The question}
+In loop quantum cosmology the state of a homogeneous universe with a massless scalar field evolves in the internal time $T$ given by the scalar field. The evolution equation is $\partial_T^2\Psi=-\Theta\Psi$ with a symmetric difference operator $\Theta$. The states evolve by $\exp(iT\sqrt{|\Theta|})$ \cite[(3.23)]{AWE}, and to define this one needs a self-adjoint operator. If $\Theta$ is essentially self-adjoint on its natural domain, there is exactly one self-adjoint extension, and the dynamics is unique. If not, one has to choose an extension, and in general different choices give different dynamics.
+
+For the flat isotropic model with cosmological constant $\Lambda\le0$ Kami\'nski and Lewandowski \cite{KL} proved essential self-adjointness. For the anisotropic Bianchi~I model the operator was constructed by Ashtekar and Wilson-Ewing \cite{AWE}. They write: ``In what follows we will assume that (3.20) is essentially self-adjoint''. In their review Ashtekar and Singh \cite[Section IV.D.2]{AS} write: ``the question of essential self-adjointness of $\Theta_{(\rm I)}$, $\Theta_{(\rm II)}$ and $\Theta_{(\rm IX)}$ is open and it is important to settle it''. Their $\Theta_{(\rm I)}$ is, up to a constant factor, the operator of \cite{AWE}. For it the present paper gives the answer (Theorems \ref{main} and \ref{cont}): it is essentially self-adjoint in the sectors $\eps=0$ and $\eps=2$, and in the other sectors after a bounded Hermitian choice at one link.
+
+\subsection{Earlier statements}\label{earlier}
+Corichi and Karami \cite[Section IV]{CK} study the closed isotropic model with inverse volume corrections. After their proof of essential self-adjointness (Property~1) they write: ``The gravitational part of the Hamiltonian operators for the flat FRW model, closed FRW with curvature based quantization, Bianchi I, II and IX which come from LQC are some examples of theories where the corresponding geometric constraint operators are similar to $\hat C_{\rm grav}$, so that one can apply the general form of the above proof to show that they are essentially self adjoint in their domain.'' In \cite{CK2} the same authors say only that it is ``reasonable to expect'' this for their operator for Bianchi~IX.
+
+The argument \cite[(42)--(44)]{CK} is the following; the authors add that it applies to symmetric operators whose matrices have ``a finite number of elements'' in each row and column. Let $A=(A_{vw})$ be the matrix of the operator, with $A_{vw}=\ov{A_{wv}}$ and finitely many nonzero entries in each row. Let $\varphi=\sum_va_v|v\rangle$ satisfy $C^*\varphi=\pm i\varphi$. Then
+\begin{equation}\label{CK}\sum_v\Bigl(\sum_w\ov{a_v}\,A_{vw}\,a_w\Bigr)=\pm i\sum_v|a_v|^2 .\end{equation}
+The left side is called real because $A$ is Hermitian, and $\varphi=0$ would follow. This step is not valid in general. The double series need not converge absolutely, and exchanging the two summations, which is what makes the left side real, may change its value. Take for example sites $1,2,3,\dots$ and a matrix with real diagonal, entries $b_n$ between $n$ and $n+1$, and no others. Then the imaginary part of the sum over $v\le N$ on the left side of \eqref{CK} is exactly the boundary term $\im(\ov{a_N}\,b_N\,a_{N+1})$, and the question of essential self-adjointness is whether this term must tend to $0$. The argument uses only that $A$ is Hermitian and has finitely many entries in each row. These two properties do not imply essential self-adjointness:
+\begin{itemize}
+\item[(a)] \emph{An example inside loop quantum cosmology.} The evolution operator of the flat isotropic model with positive cosmological constant $\Lambda$ has three entries in each row and is symmetric on finitely supported states. Kami\'nski and Paw\l owski \cite{KP} proved that for $0<\Lambda<\Lambda_c\approx10.3\,\ell_{\rm Pl}^{-2}$ it has many self-adjoint extensions, and that for $\Lambda\ge\Lambda_c$ it is essentially self-adjoint; see also \cite[after equation (4.20)]{AS}. So the two properties hold on both sides of $\Lambda_c$, and the answers are different.
+\item[(b)] \emph{A simple matrix.} On $\ell^2(\{1,2,\dots\})$ take zero diagonal and the entries $b_n=2^n$ between $n$ and $n+1$. The solutions of $b_nu_{n+1}+b_{n-1}u_{n-1}=0$ satisfy $u_{n+1}=-u_{n-1}/2$. They are all square-summable (with $u_1=1$, $u_2=0$ the sum of squares is $\frac43$), and therefore the matrix is not essentially self-adjoint.
+\end{itemize}
+This remark concerns the argument and not the conclusions. For Bianchi~I the conclusion is true in the sectors $\eps=0$ and $\eps=2$, by Theorem~\ref{main}. We have not examined the operator of \cite{CK} for the closed model, and we do not say that the conclusion for it is wrong. But a proof has to use more about the entries of the matrix. Here they grow like $v^2$, so that Carleman's well-known criterion $\sum1/|b_n|=\infty$ does not apply.
+
+The review \cite{ENMM} of hybrid loop quantum cosmology uses another factor ordering of the Bianchi~I constraint, from \cite{MMP,MMW}. There $\Theta_a$ is the operator that belongs to one direction $a$, and $\hat H_{\rm hom}$ is the homogeneous constraint, which contains all three directions. The authors write: ``Given that the action of $\hat\Theta_a$ is considerably complicated, it has not been possible to elucidate yet whether this operator is self-adjoint. In spite of this, it is common to assume that $\hat H_{\rm hom}$ is essentially self-adjoint'', with a reference to \cite{AWE}. We do not treat that ordering. In \cite{MMP} essential self-adjointness is proved for the operators $\hat\Theta_i$ of an older scheme for Bianchi~I, in which the three directions separate; these are different operators. Integral Hilbert spaces, as in Theorem~\ref{cont} but over the sectors, are studied for the isotropic model in \cite{KoP}. The review \cite{AEO} of December 2026 discusses essential self-adjointness for isotropic models; its part on Bianchi~I does not mention the question. We know of no earlier complete proof for the operator of \cite{AWE}.
+
+\subsection{The theorems}\label{theorems}
+The operator $\Theta=\frac{\pi G}2J$ acts on functions $\Psi(\lambda_1,\lambda_2,v)$ with $\lambda_1,\lambda_2,v>0$; the formula is \eqref{J} below. $v$ is proportional to the volume, and $\lambda_1,\lambda_2$ describe the anisotropies. In \cite{AWE} the Hilbert space is $\ell^2$ of the set of all points $(\lambda_1,\lambda_2,v)$, with the counting measure (the \emph{discrete norm}). Let $\cD$ be the set of functions with finite support. $J$ connects $v$ only with $|v\pm4|$. For $\eps\in[0,2]$ the \emph{sector} $\eps$ consists of the functions with support in the positive $v$ in $(\eps+4\Z)\cup(-\eps+4\Z)$. For $\eps=0$ these are $4,8,12,\dots$, for $\eps=2$ they are $2,6,10,\dots$, and for $0<\eps<2$ they are the numbers $\eps+4n$ and $4-\eps+4n$ with $n\ge0$. These are the smallest sets of volumes that $J$ preserves. In \cite[after (3.37)]{AWE} the sectors are written as $v=4n$ and, for $\eps\in(0,4)$, as $v=2n+\eps$; with $|v|$ in place of $v$, each of them consists of one or two of the sectors used here and, for $\eps=0$ and $\eps=2$, of the point $v=0$. For $0<\eps<2$ let $J_0$ be the operator $J$ without the coupling between $v=\eps$ and $v=4-\eps$. The operator on the whole space is the orthogonal sum of its parts in the sectors, and of the operator $0$ on the states with $v=0$.
+
+\begin{theorem}[discrete norm]\label{main}
+\textup{(a)} In the sectors $\eps=0$ and $\eps=2$ the operator $J$ is symmetric and essentially self-adjoint on $\cD$.
+
+\textup{(b)} Let $0<\eps<2$. The printed operator is not symmetric at the link between $v=\eps$ and $v=4-\eps$. For every bounded self-adjoint operator $B$ on the Hilbert space of the sector, $J_0+B$ is essentially self-adjoint on $\cD$. This includes every bounded Hermitian coupling at that link.
+\end{theorem}
+
+\begin{theorem}[continuous measure]\label{cont} The statements of Theorem~\ref{main} hold on $L^2\bigl((0,\infty)^2,\frac{d\lambda_1d\lambda_2}{\lambda_1\lambda_2}\bigr)\otimes\ell^2(\{v\})$, for each fixed sector, on the domain of finite sums of functions $f(\lambda_1,\lambda_2)\,\one_v$ with $f$ smooth and of compact support. Moreover, \emph{every} fibre operator $J_k$, $k\in\R^2$, is essentially self-adjoint on finitely supported sequences \textup{(}for $0<\eps<2$ with any Hermitian coupling at the link across $v=0$\textup{)}.
+\end{theorem}
+
+For the next two theorems let $\eps\in\{0,2\}$, and write $\Theta$, $J$ also for the closures. Fix a constant $C_0>0$. For an integer $m\ge2$ put $l_m=2\lceil C_0\log m\rceil$, and call $m$, and the volume $v=2m$, \emph{typical} if each integer in $[m-l_m-2,\,m+l_m+2]$ has a prime factor larger than $2l_m+4$. Otherwise $m$ and $v=2m$ are \emph{exceptional}. This is a property of the number $v$ and not of a state. For each $\sigma>0$ there are only $O(X^\sigma)$ exceptional numbers up to $X$ (Lemma~\ref{smooth}).
+
+\begin{theorem}[large volumes, discrete norm]\label{volume} If $C_0$ is large enough, the following holds. Let $\Psi$ be a unit vector in the sector $\eps\in\{0,2\}$, with the discrete norm, and let $f_T$, $|f_T|\le1$, be any family of Borel functions on $\R$. Then the probability that a measurement of the volume in the state $f_T(\Theta)\Psi$ gives a typical $v>R$ tends to $0$ as $R\to\infty$, uniformly in $T$. The speed depends on $\Psi$.
+\end{theorem}
+An example is the evolution $f_T(x)=e^{iT\sqrt{|x|}}$ of \cite[(3.23)]{AWE}. If $f_T(\Theta)\Psi$ is not a unit vector, ``probability'' means the squared norm of the part of $f_T(\Theta)\Psi$ at the volumes in question.
+
+\begin{theorem}[fibres, discrete norm]\label{ac} Let $\eps\in\{0,2\}$. For almost every pair $\chi$ of characters \textup{(Section~\ref{fourier})} the fibre operator $J_\chi$ has no absolutely continuous spectrum.
+\end{theorem}
+
+\subsection{What the theorems do not say}\label{limits}
+\begin{itemize}
+\item Bianchi~II and Bianchi~IX are not covered. Their operators contain further terms.
+\item Other factor orderings are not covered, unless they differ from \eqref{J} by a bounded symmetric operator. For example a bounded Hermitian change of the coefficients at finitely many values of $v$ is allowed.
+\item In the sectors $0<\eps<2$ a Hermitian choice has to be made at one link; see Section~\ref{link}. Theorems \ref{main} and \ref{cont} hold for each bounded choice, but different choices give different operators.
+\item Theorem~\ref{cont} is about one sector at a time. A Hilbert space which also integrates over $\eps$ is not treated.
+\item Theorem~\ref{volume} is about typical volumes. The theorem does not decide whether the weight stays at bounded volumes or escapes through the rare exceptional volumes. It says nothing about the continuous measure of Theorem~\ref{cont}. The constant $C_0$ is not computed.
+\item Theorem~\ref{ac} is about single fibres. It says nothing about the spectrum of $\Theta$ on the whole space, since eigenvalues move with $\chi$. Singular continuous spectrum of a fibre is not excluded.
+\end{itemize}
+Whether Theorem~\ref{volume} holds without the exceptional volumes is an open question.
+
+\subsection{Idea of the proof}
+The coefficients in \eqref{J} depend on $v$ only, and the anisotropies are multiplied by ratios of consecutive integers or half-integers. A Fourier transform in the anisotropies therefore turns $J$ into a family of one-dimensional chains in $v$. With the discrete norm the transform runs over \emph{all} characters $\chi$ of a multiplicative group. In the chain for $\chi$ the phases are the values $\chi(m)$, $m=v/2$. Nearby integers have private prime factors: a prime $p>L$ divides at most one of $L$ consecutive integers. So for a random $\chi$ nearby phases are independent, except for a few of them. Products of independent random matrices grow exponentially, and the coefficients, which grow like $v^2$, can only account for a power of $v$. So the solutions of the difference equation cannot all be square-summable. This is the limit point case, which is essential self-adjointness.
+
+For Theorem~\ref{cont} only the characters $\chi_j(x)=x^{ik_j}$ occur. They form a null set in the first setting, and their chains behave differently. Here a direct computation shows that the fibre operator is $24$ times the square of a symmetric operator with entries $O(v)$, up to a bounded operator.
+
+The tools are known: the norm bound in Lemma~\ref{norms} goes back to Furstenberg \cite{F} and Virtser \cite{V}, fractional moments of Green functions to Aizenman and Molchanov \cite{AM}, and cutting a chain at a sparse set of points, with trace class estimates, to Simon and Spencer \cite{SS}. Here they are applied to this operator, and the randomness comes from arithmetic.
+
+\section{The operator and its fibres}
+\subsection{The operator}
+States in \cite{AWE} are symmetric under reflections, $\Psi(\lambda_1,\lambda_2,v)=\Psi(|\lambda_1|,|\lambda_2|,|v|)$. States supported at $v=0$ are annihilated by the operator and split off \cite[Section III.D]{AWE}. So let $\lambda_1,\lambda_2,v>0$. By \cite[(3.35)]{AWE} $\Theta=\frac{\pi G}2J$ (this is the $\Theta$ of \cite[(3.22)]{AWE} divided by $\hbar^2$) with
+\begin{multline}\label{J}(J\Psi)(\lambda_1,\lambda_2,v)=-\sqrt v\,\Bigl[(v+2)\sqrt{v+4}\;\Psi_4^+-(v+2)\sqrt v\;\Psi_0^+\\-(v-2)\sqrt v\;\Psi_0^-+(v-2)\sqrt{|v-4|}\;\Psi_4^-\Bigr].\end{multline}
+Here $\Psi_4^\pm$ and $\Psi_0^\pm$ are the six-term sums \cite[(3.36), (3.37)]{AWE}. To write them down, let $S_i(a)$, for $a>0$ and $i=1,2$, multiply the argument $\lambda_i$ by $a$, for example $(S_1(a)\Psi)(\lambda_1,\lambda_2,v)=\Psi(a\lambda_1,\lambda_2,v)$, and let $S_3(a)$ be the identity. Then, with absolute values on all ratios,
+\begin{equation}\label{six}\Psi_4^\pm=\sum_{i\ne j}S_i\Bigl(\tfrac{v\pm4}{v\pm2}\Bigr)S_j\Bigl(\tfrac{v\pm2}v\Bigr)\Psi(\cdot,\cdot,v\pm4),\qquad
+\Psi_0^\pm=\sum_{i\ne j}S_i\Bigl(\tfrac{v\pm2}{v}\Bigr)S_j\Bigl(\tfrac v{v\pm2}\Bigr)\Psi(\cdot,\cdot,v),\end{equation}
+where $(i,j)$ runs over the six ordered pairs of different elements of $\{1,2,3\}$. A term whose coefficient $v-2$ or $\sqrt{|v-4|}$ vanishes is absent.
+
+\subsection{The link across $v=0$}\label{link}
+The operators $S_i(a)$ are unitary with $S_i(a)^*=S_i(1/a)$. So $\Psi_0^\pm$ is a symmetric operator applied to $\Psi$. The coupling from $v+4$ to $v$ and the coupling from $v$ to $v+4$ are adjoint to each other when $v>0$: both have the coefficient $-(v+2)\sqrt{v(v+4)}$. For $\eps=0$ the point $v=0$ is not reached from $v=4$, because of the factor $\sqrt{|v-4|}$. For $\eps=2$ the point $v=2$ is not coupled to $|v-4|=2$, because of the factor $v-2$. So $J$ is symmetric on $\cD$ for $\eps=0,2$.
+
+Let $0<\eps<2$. The points $v=\eps$ and $v'=4-\eps$ satisfy $|v-4|=v'$ and $|v'-4|=v$, and there is one link that joins them ``across $v=0$''. By \eqref{J}, $(J\Psi)(\cdot,\cdot,\eps)$ contains $\Psi(\cdot,\cdot,4-\eps)$ with the coefficient $+(2-\eps)\sqrt{\eps(4-\eps)}$ and a six-term sum, and $(J\Psi)(\cdot,\cdot,4-\eps)$ contains $\Psi(\cdot,\cdot,\eps)$ with the coefficient $-(2-\eps)\sqrt{\eps(4-\eps)}$ and the adjoint six-term sum. The signs are opposite because $v-2<0<v'-2$. So at this link the printed operator is not symmetric. It is $J_0$ plus a bounded antisymmetric operator.
+
+This differs from the sentence in \cite[after (3.21)]{AWE} that the constraint is a densely defined, symmetric operator. The reason is the definition \cite[(3.19)]{AWE} of the shift operators $E_i^\pm$. For $i=1$ they are given by the maps $\lambda_1\mapsto\lambda_1\pm\operatorname{sgn}(\lambda_1)/(\lambda_2\lambda_3)$. For $\lambda_2\lambda_3>0$ the first map skips the interval $|\lambda_1|\le1/(\lambda_2\lambda_3)$, and the second map takes some values twice. So $E_1^+$ and $E_1^-$ are not adjoint to each other where $|v|<2$. An exact test of finitely many matrix entries of the operator \cite[(3.21)]{AWE} on all of $\R^3$ finds the same defect for $v=\frac12$ and no defect for $v=2$ and $v=4$ (Section~\ref{programs}). After discussing the sectors the authors of \cite{AWE} restrict themselves to $\eps=0$, where nothing is wrong. We leave the choice at this one link open: $J_0+B$ with any bounded self-adjoint $B$.
+
+\subsection{Compact form}
+Write $m=v/2$. The numbers $m$ are the \emph{state sites}, and for each pair $m,m+2$ of neighbouring state sites we call the number $k=m+1$ between them a \emph{link}. For $a,b\in\mathbb C^3$ let $\ip ab=\sum\ov{a_i}b_i$. Let $\chi_1,\chi_2$ be homomorphisms from a group $\Gamma$ of positive numbers, which contains all state sites and links, to the unit circle. Put
+\[e_m=(\chi_1(m),\chi_2(m),1).\]
+For $\Psi=\chi_1(\lambda_1)\chi_2(\lambda_2)u(v)$, extended to all $\lambda_i\in\Gamma$, we get $J\Psi=\chi_1(\lambda_1)\chi_2(\lambda_2)(J_\chi u)(v)$. We write $u(m)$ for $u(v)$, $v=2m$. Then
+\begin{multline}\label{Jchi}(J_\chi u)(m)=-\sqrt v\Bigl[(v+2)\bigl(b_{m+1}\sqrt{v+4}\,u(m+2)-\alpha_{m+1}\sqrt v\,u(m)\bigr)\\+(v-2)\bigl(\ov{b_{m-1}}\sqrt{v-4}\,u(m-2)-\beta_{m-1}\sqrt v\,u(m)\bigr)\Bigr],\end{multline}
+\begin{equation}\label{abc}\alpha_k=|\ip{e_{k-1}}{e_k}|^2-3,\quad\beta_k=|\ip{e_{k+1}}{e_k}|^2-3,\quad b_k=\ip{e_{k-1}}{e_k}\ip{e_k}{e_{k+1}}-\ip{e_{k-1}}{e_{k+1}} .\end{equation}
+\emph{Proof.} We have $\frac{v+2}v=\frac{m+1}m$ and $\frac{v+4}{v+2}=\frac{m+2}{m+1}$. Since $\chi_i(\frac{m+1}m)=\ov{\chi_i(m)}\chi_i(m+1)$, the sum in $\Psi_4^+$ is $\sum_{i\ne j}\ov{(e_m)_j}(e_{m+1})_j\ov{(e_{m+1})_i}(e_{m+2})_i$. Adding the terms with $i=j$ gives the product of two scalar products, and these terms sum to $\ip{e_m}{e_{m+2}}$. The other sums are treated in the same way.\qed
+
+Each of $\alpha_k,\beta_k,b_k$ is a sum of six numbers of modulus $1$, so their moduli are at most $6$. In the other sectors, at the first site of each half of the chain, the term with $u(m-2)$ is left out and $e_{m-1}$ stands for $e_{|m-1|}$. For $\eps\in\{0,2\}$, and for each half of the chain in the other sectors, \eqref{Jchi} is a Hermitian matrix with entries on the diagonal and next to it only (a Jacobi matrix), of size $O(m^2)$.
+
+\subsection{Fourier transform}\label{fourier}
+\emph{Sectors $\eps\in\{0,2\}$.} Let $\Gamma$ be the group of positive rational numbers, with the discrete topology. $J$ preserves the condition that $\lambda_1$ and $\lambda_2$ lie in given cosets of $\Gamma$ in $(0,\infty)$. So the Hilbert space is the orthogonal sum, over all pairs of cosets, of copies of $\ell^2(\Gamma\times\Gamma\times\{m\})$. Let $K$ be the group of all homomorphisms from $\Gamma$ to the unit circle. It is compact; its Haar measure has total mass $1$. ``Almost every $\chi$'', the probability $\Pp$ and the mean $\Ex$ refer to $\chi=(\chi_1,\chi_2)\in K^2$. The Fourier transform
+\[\widehat\Psi^{(\chi)}(m)=\sum_{\gamma\in\Gamma^2}\Psi(\gamma,m)\,\ov{\chi_1(\gamma_1)\chi_2(\gamma_2)}\]
+is unitary from $\ell^2(\Gamma^2\times\{m\})$ to $L^2(K^2;\ell^2(\{m\}))$, and it turns $J$ into $\chi\mapsto J_\chi$.
+
+\emph{Sectors $0<\eps<2$.} With $\delta=\eps/2$ the state sites and the links are the numbers $|\delta+j|$, $j\in\Z$. Here $\Gamma$ is the countable group generated by these numbers. The operator $J_0$ splits into two halves, with the state sites $\delta+2n$ and $2-\delta+2n$, $n\ge0$. We write $J_\chi$ for its fibres too; they are direct sums of two Jacobi matrices.
+
+\begin{lemma}\label{fibre} If $J_\chi$ on finitely supported sequences is essentially self-adjoint for almost every $\chi$, then $J$ \textup{(}$J_0$ if $0<\eps<2$\textup{)} is essentially self-adjoint on $\cD$.\end{lemma}
+\begin{proof} An orthogonal sum of essentially self-adjoint operators, on the algebraic sum of their domains, is essentially self-adjoint. So consider one pair of cosets. Let $z=\pm i$ and let $\Psi$ be orthogonal to $(J-z)\cD$. Testing with the function that is $1$ at the point $(\gamma,m)$ and $0$ elsewhere, we see that $(J-\ov z)\Psi=0$ at each point $(\gamma,m)$, where $J\Psi$ is the finite sum \eqref{J}. Take Fourier transforms for fixed $m$: $(J_\chi-\ov z)\widehat\Psi^{(\chi)}(m)=0$ for almost every $\chi$. There are countably many $m$. So for almost every $\chi$ the sequence $\widehat\Psi^{(\chi)}\in\ell^2$ solves $(J_\chi-\ov z)u=0$ at every site. Then it is orthogonal to the range of $J_\chi-z$ on finitely supported sequences, which is dense. So $\widehat\Psi^{(\chi)}=0$ for almost every $\chi$, and $\Psi=0$.\end{proof}
+
+\emph{The numbers $b_k$ are not zero, almost surely.} $b_k$ is a sum of six characters of $K^2$ with coefficients $+1$. At the trivial character its value is $6$. So $b_k$ is a trigonometric polynomial, not identically zero, on the dual of a finitely generated torsion-free group, which is a torus. Its zero set has measure $0$.
+
+\section{Transfer matrices at energy zero}\label{transfer}
+\begin{lemma}\label{half} Let $J$ be a Hermitian Jacobi matrix on the sites $1,2,3,\dots$ with nonzero off-diagonal entries. If not all solutions of $Ju=0$ \textup{(}the equation at all sites $n\ge2$\textup{)} are square-summable, then $J$ is essentially self-adjoint on finitely supported sequences.\end{lemma}
+This is standard \cite{Ak,T}. We include the short proof.
+\begin{proof} A diagonal unitary matrix makes $J$ real. The deficiency spaces are the sets of $u\in\ell^2$ with $(J\mp i)u=0$ at all sites $n\ge1$. They have dimension at most $1$, and complex conjugation exchanges them. Suppose $J$ is not essentially self-adjoint. Then there is $p\in\ell^2$, $p\ne0$, with $(J-i)p=0$ at all sites, and there is a self-adjoint extension $A$. Put $w=(A-i)^{-1}\one_1\in\ell^2$. Then $(J-i)w=\one_1$ at all sites. So $w$ solves the equation for $n\ge2$ and is not a multiple of $p$. Let $Ju=0$ for $n\ge2$. Then $(J-i)u=-iu$, and variation of constants from a site $N$ on gives numbers $c_1,c_2$ and a constant $c$ that does not depend on $N$, such that
+\[|u(n)|\le|c_1p(n)|+|c_2w(n)|+c\sum_{N\le j\le n}\bigl(|p(n)w(j)|+|w(n)p(j)|\bigr)|u(j)|\qquad(n\ge N).\]
+Choose $N$ so large that $2c\,\|p\|_{[N,\infty)}\|w\|_{[N,\infty)}\le\frac12$. Then $\|u\|_{[N,M]}\le|c_1|\|p\|+|c_2|\|w\|+\frac12\|u\|_{[N,M]}$ for all $M$. So $u\in\ell^2$. This contradicts the hypothesis.\end{proof}
+
+\subsection{The matrices}
+Put $\phi=\sqrt v\,u$ and $\eta(m)=\beta_{m-1}\phi(m)-\ov{b_{m-1}}\,\phi(m-2)$. By \eqref{Jchi}, $J_\chi u=0$ at $m$ means $(m+1)(b_{m+1}\phi(m+2)-\alpha_{m+1}\phi(m))=(m-1)\eta(m)$. With $k=m+1$ this gives
+\begin{equation}\label{M}\binom\phi\eta(m+2)=M_kD_k\binom\phi\eta(m),\qquad M_k=\frac1{b_k}\begin{pmatrix}\alpha_k&1\\\Delta_k&\beta_k\end{pmatrix},\qquad D_k=\begin{pmatrix}1&0\\0&\frac{k-2}k\end{pmatrix},\end{equation}
+$\Delta_k=\alpha_k\beta_k-|b_k|^2$. Put
+\[\Rt_k=\begin{pmatrix}\alpha_k&1\\\Delta_k&\beta_k\end{pmatrix},\qquad R_k=\frac{\Rt_k}{|b_k|},\qquad\Rs_k=\begin{pmatrix}\beta_k&-1\\-\Delta_k&\alpha_k\end{pmatrix},\qquad R_k^{-1}=\frac{\Rs_k}{|b_k|}.\]
+$\Rt_k$ is real with bounded entries, $\det\Rt_k=|b_k|^2$ and $\det R_k=1$. The matrices $M_k$ and $R_k$ differ by a factor of modulus $1$. So for norms of products, and for the question which solutions are square-summable, we may use $R_k$ in place of $M_k$. This change of phases is meant when we speak of the \emph{real gauge}.
+
+\begin{lemma}\label{circle} If all solutions of $J_\chi u=0$, on the state sites $m\ge m_0$ of a half-line, are square-summable, there is $C$ with $\|R_{k'}D_{k'}R_{k'-2}D_{k'-2}\cdots R_kD_k\|\le Ck^2$ for all links $m_0<k<k'\le2k$.\end{lemma}
+\begin{proof} Let $\Phi(m)$ be the $2\times2$ matrix whose columns are the vectors $(\phi,\eta)(m)$ of two independent solutions. As $u$ is bounded, $\phi(m)=O(\sqrt m)$, and $|\eta(m)|\le6|\phi(m)|+6|\phi(m-2)|$. So $\|\Phi(m)\|\le C\sqrt m$. By \eqref{M} $|\det\Phi(m+2)|=\frac{m-1}{m+1}|\det\Phi(m)|$. So $|\det\Phi(m)|=c/(m-1)$ with $c>0$. For a $2\times2$ matrix $\|\Phi^{-1}\|=\|\Phi\|/|\det\Phi|$, so $\|\Phi(m)^{-1}\|\le Cm^{3/2}$. The product in the lemma has the norm of $\Phi(k'+1)\Phi(k-1)^{-1}$.\end{proof}
+
+$D_k=\sqrt{(k-2)/k}\;\Dh_k$ with $\Dh_k$ diagonal of determinant $1$. The scalar factors for the links from $k$ to $k'\le2k$ have the product $\sqrt{(k-2)/k'}\ge\frac12$ if $k\ge4$. Put
+\begin{equation}\label{g}g_k=R_k\Dh_k\in SL(2,\R).\end{equation}
+
+\section{Neighbouring numbers give independent phases}\label{arithmetic}
+\begin{lemma}\label{private} Let $\delta$ be real and $C_0\ge1$. For $N$ large let $L=\lceil C_0\log N\rceil$ and $g_j=\delta+j$ for $N\le j\le N+L$. There is a set $S$ of these $j$, missing at most $o(L)$ of them, such that for Haar distributed $\chi$ the values $\chi(g_j)$, $j\in S$, are independent and uniform on the unit circle, and independent of the family $\chi(g_j)$, $j\notin S$.\end{lemma}
+\begin{proof} The mean of $\prod_j\chi(g_j)^{n_j}$ is $1$ if $\prod_jg_j^{n_j}=1$ and $0$ otherwise. So it is enough that a relation $\prod_jg_j^{n_j}=1$ with integers $n_j$, over the whole window, forces $n_j=0$ for all $j\in S$. Then the joint Fourier coefficients factor.
+
+(a) \emph{$\delta$ transcendental.} $\Z[\delta]$ is isomorphic to the polynomial ring $\Z[X]$, where the $X+j$ are primes, no two of them associated. So all $n_j=0$, and $S$ is the whole window.
+
+(b) \emph{$\delta$ algebraic of degree $d$} ($d=1$ for rational $\delta$). Let $F=\mathbb Q(\delta)$. Let $s\ge1$ be an integer such that $s\delta$ is an algebraic integer, and $\theta_j=s\,g_j$, an algebraic integer in $F$, not $0$. Let $L\ge s$. Put $j$ into $S$ if $\theta_j$ has a prime ideal factor $P$ above a rational prime $p>L$. This $P$ does not divide $s$, since $p>s$. If $P$ divided $\theta_i$ for another $i$ in the window, it would divide $\theta_i-\theta_j=s(i-j)$, so $p\le L$, a contradiction. A relation $\prod g_j^{n_j}=1$ means $\prod\theta_j^{n_j}=s^{\sum n_j}$, and the exponent of $P$ gives $n_j=0$.
+
+\emph{The number of $j\notin S$.} For them all prime ideal factors of $\theta_j$ lie above primes $p\le L$. There are at most $d\,\pi(L)$ such prime ideals, where $\pi(L)$ is the number of primes up to $L$. For each of them, $P$, which divides some of these $\theta_j$, choose an index $j_P$ for which the exponent $v_P(\theta_j)$ is largest, and remove it. This removes at most $d\,\pi(L)=o(L)$ indices. For each other $j$
+\[v_P(\theta_j)\le v_P(\theta_j-\theta_{j_P})=v_P(s)+v_P(j-j_P).\]
+Let $r$ indices remain. For each $P$ the product of the numbers $|j-j_P|$ over the remaining $j$ divides $(L!)^2$. Multiplying norms, we get $\prod|N(\theta_j)|\le s^{dr}(L!)^{2d}$, over the remaining $j$. On the other hand $|N(\theta_j)|\ge(sN/2)^d$ for large $N$, because each conjugate of $\delta+j$ has modulus at least $N/2$. So $(N/2)^r\le(L!)^2$ and $r\le2L\log L/\log(N/2)=O(\log L)$.\end{proof}
+For $\chi_1$ and $\chi_2$ we use two independent copies. So $e_j=(\chi_1(g_j),\chi_2(g_j),1)$, $j\in S$, are independent, each with two independent uniform phases. For the sector $\eps$ the two ends of the chain are covered by $\delta=\eps/2$ and by $-\delta$.
+
+\section{One random link}\label{onelink}
+\begin{lemma}\label{sub} Let $F=c_0+\sum_{j=1}^3r_j\cos(\psi_j+\varphi_j)$ with $\psi_1+\psi_2+\psi_3=0$ and $(\psi_1,\psi_2)$ uniform on the torus. Let $0\le r_j\le C_1$, let at least two of the $r_j$ be $\ge\kappa>0$, and let $c_0$ be real. Then $\Pp(|F|<t)\le Ct^{7/12}$ for all $t>0$, with $C$ depending on $\kappa$ and $C_1$ only.\end{lemma}
+\begin{proof} Any two of the $\psi_j$ are independent and uniform. If $|c_0|>10C_1$ then $|F|>7C_1$, and the claim is trivial. So let $|c_0|\le10C_1$. Order the indices so that $r_1\ge\kappa$ and $R:=\max(r_2,r_3)\ge\kappa$. For given $\psi_1$, as $\psi_3=-\psi_1-\psi_2$,
+\[F=u+q\cos(\psi_2+\omega),\qquad u=c_0+r_1\cos(\psi_1+\varphi_1),\qquad q=|r_2+r_3e^{i(\psi_1-\varphi_2-\varphi_3)}| .\]
+
+\emph{One variable.} For uniform $\psi$, real $u$, and $q,t>0$
+\begin{equation}\label{onevar}\Pp(|u+q\cos\psi|<t)\le\frac{Ct}{\sqrt{q\,(t+||u|-q|)}} .\end{equation}
+Put $a=|u|/q$, $h=t/q$. Then the right side is $Ch/\sqrt{h+|a-1|}$. If $a>1+h$, the probability is $0$. If $|a-1|\le2h$, the event means that $\cos\psi$, or $-\cos\psi$, lies within $3h$ of $-1$, which has probability $O(\sqrt h)$, and the right side is at least $C\sqrt{h/3}$. If $a<1-2h$, the event means that $\cos\psi$ lies in an interval of length $2h$ whose distance from $\pm1$ is at least $\frac12(1-a)$, so the probability is $O(h/\sqrt{1-a})$, and $h+|a-1|\le\frac32(1-a)$.
+
+\emph{Average over $\psi_1$.} Let $H=u^2-q^2$. As $|u|+q$ is bounded, $||u|-q|\ge c|H|$. $H$ is a real trigonometric polynomial in $\psi_1$ of degree $2$. Since $q^2$ has degree $1$, the coefficient of $e^{2i\psi_1}$ has modulus $r_1^2/4\ge\kappa^2/4$. So $|H|=\frac{r_1^2}4\prod_{i=1}^4|e^{i\psi_1}-\zeta_i|$ with complex $\zeta_i$, and $\Pp(|H|<h)\le Ch^{1/4}$. Hence $\Ex(t+c|H|)^{-3/2}\le Ct^{-5/4}$. Also $q\ge R|\sin(\psi_1-\varphi_2-\varphi_3)|$, so $\Ex q^{-3/4}\le C$. By \eqref{onevar} and H\"older's inequality with the exponents $\frac32$ and $3$
+\[\Pp(|F|<t)\le Ct\,\Ex\bigl[q^{-1/2}(t+c|H|)^{-1/2}\bigr]\le Ct\,\bigl(\Ex q^{-3/4}\bigr)^{2/3}\bigl(Ct^{-5/4}\bigr)^{1/3}\le Ct^{7/12}.\qedhere\]\end{proof}
+Consequently $\Ex|F|^{-s}\le C(s,\kappa,C_1)$ for every $s<\frac7{12}$.
+
+Let $x=e_{k-1}$, $y=e_{k+1}$ be the state vectors at the two ends of a link and $e=e_k$ the link vector. We write $\Rt(x,e,y)$ for $\Rt_k$, and so on. For $a,c\in\R^2$ let $a\wedge c=a_1c_2-a_2c_1$. $\Ex_e$ is the mean over the two uniform phases of $e$. Put $z_i=\ov{y_i}\,x_i$.
+
+\begin{lemma}\label{link1} There is a continuous function $\kappa(z)\ge0$, positive for almost every $z$, such that for $\kappa(z)\ge\kappa_0>0$, all unit vectors $a,c\in\R^2$ and $s<\frac7{12}$
+\begin{equation}\label{key}\Ex_e\,|\Rt(x,e,y)a\wedge c|^{-s}\le C(\kappa_0,s),\qquad\Ex_e\,|\Rs(x,e,y)c\wedge a|^{-s}\le C(\kappa_0,s).\end{equation}
+Moreover $\Ex_e|b(x,e,y)|^{-s}\le C(s)$ for all $x,y$, without any condition.\end{lemma}
+\begin{proof} Since $\Rs c\wedge a=c\wedge\Rt a$, the second bound in \eqref{key} follows from the first. Let $a=(p,q)$, $c=(c_1,c_2)$ and $F=\Rt a\wedge c=(\alpha p+q)c_2-(\Delta p+\beta q)c_1$. Put $X=|\ip xe|^2$, $Y=|\ip ye|^2$, $\gamma=\ip yx=z_1+z_2+z_3$ and $W=\ip xe\ip ey\ip yx$. Then $\alpha=X-3$, $\beta=Y-3$ and
+\begin{equation}\label{Delta}\Delta=9-|\gamma|^2-3X-3Y+2\re W .\end{equation}
+So $F$ is a real constant plus $AX+BY+2U\re W$ with
+\[A=(c_2+3c_1)p,\qquad B=c_1(3p-q),\qquad U=-c_1p .\]
+Expand in the products $e_i\ov{e_j}$: $F$ is a real constant plus $2\re(f_{12}e_1\ov{e_2}+f_{23}e_2\ov{e_3}+f_{31}e_3\ov{e_1})$ with
+\[x_i\ov{x_j}\,f_{ij}=A+Bz_i\ov{z_j}+U(\gamma\ov{z_j}+\ov\gamma z_i),\qquad\gamma\ov{z_j}+\ov\gamma z_i=2+2z_i\ov{z_j}+z_l\ov{z_j}+z_i\ov{z_l},\]
+where $l$ is the third index. Let $a_1,a_2,a_3$ be the arguments of $z_1\ov{z_2}$, $z_2\ov{z_3}$, $z_3\ov{z_1}$; their sum is $0$ modulo $2\pi$. With $A'=A+2U$, $B'=B+2U$ the equation $f_{12}=0$ reads
+\[A'+B'e^{ia_1}+U(e^{-ia_2}+e^{-ia_3})=0,\]
+and the other two follow by cyclic permutation.
+
+\emph{Claim. If $\sin a_1,\sin a_2,\sin a_3$ are distinct and $\cos a_1,\cos a_2,\cos a_3$ are distinct, then two of the numbers $f_{ij}$ vanish only for $A=B=U=0$.} Let $f_{12}=f_{23}=0$ and subtract. The imaginary part is $(B'+U)(\sin a_1-\sin a_2)=0$, the real part is $(B'-U)(\cos a_1-\cos a_2)=0$. So $B'=U=0$, and then $A'=0$. The other pairs are the same.
+
+Let $\kappa(z)$ be the minimum, over the unit sphere of $(A,B,U)\in\R^3$, of the second largest of $|f_{12}|,|f_{23}|,|f_{31}|$. It is continuous, and by the claim it is positive for almost every $z$.
+
+Let $\kappa(z)\ge\kappa_0$. The arguments of $e_1\ov{e_2}$, $e_2\ov{e_3}$, $e_3\ov{e_1}$ have the sum $0$, and two of them are independent and uniform. If $|(A,B,U)|\ge\rho_0$, two of the numbers $r=2|f_{ij}|$ are $\ge2\kappa_0\rho_0$, and Lemma~\ref{sub} gives \eqref{key}. If $|(A,B,U)|<\rho_0$, then $c_1p=-U$, $c_2p=A+3U$ and $c_1q=-3U-B$ are $O(\rho_0)$. As $(c_1^2+c_2^2)(p^2+q^2)=1$, we get $(c_2q)^2\ge1-O(\rho_0^2)$. Since $\alpha,\beta,\Delta$ are bounded, $F=c_2q+O(\rho_0)$, and $|F|\ge\frac12$ if $\rho_0$ is a small absolute constant.
+
+For $b=\sum_{i\ne j}\ov{x_i}e_i\ov{e_j}y_j$ and real $\theta$, $\re(e^{i\theta}b)$ is a sum of three cosines, with the frequencies above and with the amplitudes $2|\cos(\theta+\theta_{12})|$, $2|\cos(\theta+\theta_{23})|$, $2|\cos(\theta+\theta_{31})|$, where $\theta_{ij}$ depends on $x,y$. For a suitable $\theta$ all three are at least $\frac12$, because each set $|\cos|<\frac14$ has relative length less than $\frac13$. Lemma~\ref{sub} for $\re(e^{i\theta}b)$ gives the claim.\end{proof}
+
+Let $\mathbb P$ be the projective line of $\R^2$ with the rotation invariant probability measure. For $g\in SL(2,\R)$ and $f\in L^2(\mathbb P)$ let
+\[(\pi(g)f)(u)=f(g^{-1}u)\,|g^{-1}u|^{-1},\qquad u\text{ a unit vector}.\]
+The map $u\mapsto g^{-1}u$ on $\mathbb P$ has the Jacobian $|g^{-1}u|^{-2}$. So $\pi$ is a unitary representation, and if $\nu$ has the density $f^2$, then $(\pi(g)f)^2$ is the density of the image measure $g_*\nu$.
+
+\begin{lemma}[spectral gap]\label{gap} Let $\rho(x,y)=\|\Ex_e\,\pi(R(x,e,y))\|\le1$. Then $\rho(x,y)<1$ for almost every pair $(x,y)$.\end{lemma}
+\begin{proof} Let $x\ne y$, $\gamma=\ip yx\ne0$ and $\kappa(z)>0$. This holds for almost every pair. Suppose $\rho(x,y)=1$. Write $R_e=R(x,e,y)$, which is defined where $b(x,e,y)\ne0$. There are unit vectors $f_n\ge0$ with $\|\Ex_e\pi(R_e)f_n\|\to1$; we may replace $f$ by $|f|$. For independent copies $e,e'$
+\[\Ex\,\|\pi(R_e)f_n-\pi(R_{e'})f_n\|^2=2-2\|\Ex_e\pi(R_e)f_n\|^2\to0 .\]
+Let $\nu_n$ be the probability measure with the density $f_n^2$. Pass to a subsequence: $(R_e)_*\nu_n-(R_{e'})_*\nu_n\to0$ in $L^1$ for almost every pair $(e,e')$, and $\nu_n\to\nu$ weakly. So $(R_e)_*\nu=(R_{e'})_*\nu$ for almost every pair, and by continuity for all pairs with $b\ne0$ at $e$ and at $e'$. Call this measure $\nu'$. For a direction $c$, averaging over $e$ gives
+\[\nu'(\{c\})=\int\Pp_e\bigl(\Rt(x,e,y)a\wedge c=0\bigr)\,d\nu(a)=0\]
+by \eqref{key}. So $\nu'$ has no atoms, and neither has $\nu=(R_e^{-1})_*\nu'$.
+
+Now take $e=x$ and $e'=y$. By \eqref{abc}, $b=2\ip xy$ in both cases. For $e=x$ we have $\alpha=6$, $\beta=|\gamma|^2-3$, and for $e=y$ the reverse. For two links with the same $x,y$ a computation gives
+\begin{equation}\label{trace}\tr(R_{e'}^{-1}R_e)=\frac{|b|^2+|b'|^2-(\alpha-\alpha')(\beta-\beta')}{|b\,b'|} .\end{equation}
+Here this is $\bigl(8|\gamma|^2+(9-|\gamma|^2)^2\bigr)/(4|\gamma|^2)=2+(9-|\gamma|^2)^2/(4|\gamma|^2)$. It is larger than $2$, because $x\ne y$ and $x_3=y_3=1$ imply $|\gamma|<3$. So $h=R_y^{-1}R_x$ is hyperbolic, and $h_*\nu=\nu$. An invariant probability measure of a hyperbolic map is concentrated on its two fixed points in $\mathbb P$. So $\nu$ has an atom, a contradiction.\end{proof}
+$\rho$ is measurable, because the norm is a supremum over countably many vectors. For independent $x,y$ with uniform phases put
+\[\rh=\Ex\,\rho(x,y).\]
+Then $0<\rh<1$. ($\rho>0$ because $\ip{\pi(g)1}1>0$ for all $g$.)
+
+\begin{lemma}\label{norms} Let $g_1,\dots,g_n\in SL(2,\R)$ be independent random matrices. Then $\Ex\|g_n\cdots g_1\|^{-1}\le\prod_i\|\Ex\,\pi(g_i)\|$.\end{lemma}
+\begin{proof} $\ip{\pi(g)1}1$ is the mean over $u$ of $|g^{-1}u|^{-1}$, which is at least $\|g^{-1}\|^{-1}=\|g\|^{-1}$. Take expectations for $g=g_n\cdots g_1$ and use $\Ex\pi(g)=\Ex\pi(g_n)\cdots\Ex\pi(g_1)$.\end{proof}
+A matrix $g_i$ that is not random contributes the factor $\|\pi(g_i)\|=1$.
+
+\section{Proof of Theorem~\ref{main}}\label{proof1}
+Consider one end of the chain, with the numbers $g_j=\delta+j$ as in Lemma~\ref{private}. Let $C_0=\max(1,30/\log(1/\rh))$. For large $N$ such that $\delta+N$ is a state site, take the window $N\le j\le N+L$, $L=\lceil C_0\log N\rceil$. Let $Q$ be the product of the matrices \eqref{g} over all links in the window that lie between two state sites of the window. Triples, links and state sites in the window are named by their index $j$, and $e_j$ belongs to the number $g_j$.
+
+Consider the disjoint triples (state, link, state) $(j,j+1,j+2)$ for $j=N,N+4,N+8,\dots$. At most $o(L)$ of them contain an index outside $S$. So for large $N$ at least $L/5$ of them are contained in $S$; call these \emph{good}. Condition on all phases in the window except the link phases of the good triples. By Lemma~\ref{private} these link phases are still independent and uniform. The matrices $g_k$ of the good triples are then independent, and all other $g_k$ are fixed. Since $\pi(g_k)=\pi(R_k)\pi(\Dh_k)$ and $\pi(\Dh_k)$ is unitary, Lemma~\ref{norms} gives
+\[\Ex\bigl[\|Q\|^{-1}\,\big|\,\text{all other phases}\bigr]\le\prod_{\text{good}}\rho(e_j,e_{j+2}) .\]
+The pairs $(e_j,e_{j+2})$ of the good triples are independent and uniform. So $\Ex\|Q\|^{-1}\le\rh^{L/5}$, and by Markov's inequality
+\[\Pp\bigl(\|Q\|<\rh^{-L/10}\bigr)\le\rh^{L/10}\le N^{-3}.\]
+This is summable over $N$. By the Borel--Cantelli lemma, for almost every $\chi$ we have $\|Q\|\ge\rh^{-L/10}\ge N^3$ for all large $N$. Independence of different windows is not needed.
+
+Suppose that for such a $\chi$, with all $b_k\ne0$, all solutions of $J_\chi u=0$ at this end were square-summable. By Lemma~\ref{circle} and the remark before \eqref{g} we would have $\|Q\|\le CN^2$ for all large $N$, a contradiction. So by Lemma~\ref{half} each half-line matrix is essentially self-adjoint for almost every $\chi$. For $\eps=0,2$ there is one half-line, with $\delta=0$. For $0<\eps<2$ the fibre of $J_0$ is the direct sum of two half-line matrices, one with $\delta=\eps/2$ and one with $-\delta$. In both cases $J_\chi$ is essentially self-adjoint for almost every $\chi$. By Lemma~\ref{fibre} $J$, or $J_0$, is essentially self-adjoint on $\cD$. A bounded self-adjoint operator $B$ does not change this. The statement on the printed operator in (b) was shown in Section~\ref{link}.\qed
+
+\begin{remark} By the same argument, any bounded symmetric change of the coefficients at finitely many values of $v$ leaves the theorem true.\end{remark}
+
+\section{Proof of Theorem~\ref{cont}}\label{proof2}
+The measure $\frac{d\lambda_1d\lambda_2}{\lambda_1\lambda_2}$, with the counting measure in $v$, is the natural one: $d\lambda_1d\lambda_2d\lambda_3=\frac{d\lambda_1d\lambda_2\,dv}{2\lambda_1\lambda_2}$ for $v=2\lambda_1\lambda_2\lambda_3$, and the operators $S_i(a)$ are unitary. The Mellin transform (the Fourier transform in $\log\lambda_1$, $\log\lambda_2$) turns $J$ into the fibres $J_k$, $k=(k_1,k_2)\in\R^2$. They are given by \eqref{Jchi} with $\chi_j(x)=x^{ik_j}$.
+
+\emph{The fibres for $\eps\in\{0,2\}$.} We treat both sectors at once. On $\ell^2(\{2,4,6,\dots\})$ let $(\tau\psi)(v)=\psi(v+2)$, let $V$ be multiplication by $v$, and
+\[W=\sqrt V\;\frac{\tau-\tau^*}{2i}\,\sqrt V,\qquad k_3=0,\qquad W_j=v^{-ik_j}\,W\,v^{ik_j}\quad(j=1,2,3).\]
+All operators act on finitely supported sequences. We claim
+\begin{equation}\label{WW}J_k=4\sum_{i\ne j}W_iW_j ,\end{equation}
+where the right side preserves the parity of $v/2$, and the two parts are the two sectors. Indeed, the entry of $W_iW_j$ from $v$ to $v+4$ is
+\[-\tfrac14(v+2)\sqrt{v(v+4)}\,\Bigl(\frac{v+2}v\Bigr)^{ik_i}\Bigl(\frac{v+4}{v+2}\Bigr)^{ik_j},\]
+and the sum over $i\ne j$ of the last two factors is $b_{m+1}$, as in \eqref{six}. On the diagonal, the path through $v+2$ gives $+\frac14v(v+2)\alpha_{m+1}$ and the path through $v-2$ gives $+\frac14v(v-2)\beta_{m-1}$. This is \eqref{Jchi}.
+
+As $v\to\infty$
+\[\sqrt{v(v+2)}\Bigl[\Bigl(\frac{v+2}v\Bigr)^{ik}-1\Bigr]=2ik+O\Bigl(\frac1v\Bigr),\qquad\sqrt{v(v-2)}\Bigl[\Bigl(\frac{v-2}v\Bigr)^{ik}-1\Bigr]=-2ik+O\Bigl(\frac1v\Bigr).\]
+So $W_j=W+k_jC+E_j$ with $C=\tau+\tau^*$, and $VE_j$, $E_jV$ are bounded. $WV^{-1}$ and $V^{-1}W$ are bounded too. Hence all products that contain some $E_j$ are bounded, for example $WE_j=(WV^{-1})(VE_j)$. With $K=k_1+k_2$
+\begin{multline*}\tfrac14J_k=\sum_{i\ne j}(W+k_iC)(W+k_jC)+\text{bounded}\\=6W^2+2K(WC+CW)+2k_1k_2C^2+\text{bounded}=6\Wt^2+\text{bounded},\qquad\Wt=W+\tfrac K3C .\end{multline*}
+The bounded term is symmetric, because $J_k$ and $\Wt^2$ are. It does not change essential self-adjointness. So it is enough to treat $\Wt^2$, where $\Wt$ is a symmetric matrix with entries $O(v)$ between $v$ and $v\pm2$, and zero diagonal.
+
+$\Wt^2\ge0$ on finitely supported sequences. So it is enough to show \cite[Chapter~X]{RS} that $u\in\ell^2$ with $\Wt^2u=-u$ at every site is $0$. Let $w=\Wt u$; this is a sequence, perhaps not in $\ell^2$. For $R\ge2$ let
+\[t(v)=1\ (v\le R),\qquad t(v)=1-\frac{\log(v/R)}{\log R}\ (R\le v\le R^2),\qquad t(v)=0\ (v\ge R^2).\]
+Then $|t(v+2)-t(v)|\le\frac C{v\log R}$. The sequences $tu$, $tw$ have finite support, and
+\[\|tw\|^2=\ip{t^2w}{\Wt u}=\ip{\Wt t^2w}u=\ip{t^2\Wt w}u+\ip{[\Wt,t^2]w}u=-\|tu\|^2+\ip{[\Wt,t^2]w}u .\]
+The entry of $[\Wt,t^2]$ between $v$ and $v\pm2$ has modulus at most $\frac C{\log R}(t(v)+t(v\pm2))$. Moreover $|w(v\pm2)|\le Cv\,(|u(v)|+|u(v\pm4)|)$, so
+\[t(v)|w(v\pm2)|\le t(v\pm2)|w(v\pm2)|+\frac C{\log R}\bigl(|u(v)|+|u(v\pm4)|\bigr).\]
+Together
+\[\|tw\|^2+\|tu\|^2\le\frac C{\log R}\,\|u\|\,\bigl(\|tw\|+\|u\|\bigr).\]
+Here $\|tw\|$ stays bounded as $R\to\infty$, so the right side tends to $0$, and $u=0$. So $J_k$ is essentially self-adjoint for \emph{every} $k$.
+
+\emph{The fibres for $0<\eps<2$.} Remove the link across $v=0$. Each half of the chain consists of the numbers $a,a+4,a+8,\dots$ with $a=\eps$ or $a=4-\eps$. Define $\tau,V,W$ on $\ell^2(\{a,a+2,a+4,\dots\})$ as before, with $\tau^*\psi(a)=0$. Then \eqref{WW}, restricted to $a,a+4,\dots$, holds up to a change of the diagonal entry at $v=a$, and the rest of the argument is the same. A Hermitian coupling at the link across $v=0$ is a bounded operator.
+
+\emph{From the fibres to $J$.} Let $\Psi$ be orthogonal to $(J-z)$ of the domain, $z=\pm i$. Test with $f(\lambda_1,\lambda_2)\one_v$, $f$ smooth with compact support. For fixed $v$ the function $k\mapsto[(J_k-\ov z)\widehat\Psi^{(k)}](v)$ is in $L^2(\R^2)$, since it involves finitely many bounded multipliers, and it is orthogonal to the transforms of all such $f$, which are dense. So it is $0$ for almost every $k$, and $\widehat\Psi^{(k)}=0$ for almost every $k$, as in Lemma~\ref{fibre}. For $0<\eps<2$ this proves the statement for $J_0$, and a bounded self-adjoint $B$ may be added.\qed
+
+\section{Large volumes in the discrete Hilbert space}\label{large}
+In this section $\eps\in\{0,2\}$, state sites and links are integers, and $J_\chi$, $J$ denote the closures. For almost every $\chi$, $J_\chi$ is self-adjoint. The closure of $J$ has the fibres $J_\chi$: if $\Phi=(J-z)^{-1}\Psi$, $z=\pm i$, then $(J_\chi-z)\widehat\Phi^{(\chi)}=\widehat\Psi^{(\chi)}$ at each site and $\widehat\Phi^{(\chi)}\in\ell^2$ for almost every $\chi$, so $\widehat\Phi^{(\chi)}=(J_\chi-z)^{-1}\widehat\Psi^{(\chi)}$. The same then holds for bounded Borel functions of $J$.
+
+For $\Omega>0$ let $P_\Omega$ be the spectral projection of $J_\chi$ on $[-\Omega,\Omega]$. Theorem~\ref{volume} will follow from
+\begin{equation}\label{fixedenergy}\Ex\,\ip{\one_m}{P_\Omega\one_m}\le C_\Omega\,(1+\log m)\,m^{-1.1}\qquad\text{for all typical state sites }m .\end{equation}
+
+\begin{lemma}\label{smooth} For every $C_0$ and every $\sigma>0$ the number of exceptional $m\le X$ is $O(X^\sigma)$.\end{lemma}
+\begin{proof} Let $\sigma<1$. Each exceptional $m\le X$ lies within $O(\log X)$ of an integer all of whose prime factors are $\le L=O(\log X)$. By Rankin's method \cite{Ra} the number of these integers up to $Y$ is at most
+\[Y^{\sigma/2}\prod_{p\le L}(1-p^{-\sigma/2})^{-1}\le Y^{\sigma/2}\exp(C_\sigma L^{1-\sigma/2})=Y^{\sigma/2+o(1)}\qquad(Y=2X).\qedhere\]\end{proof}
+
+\subsection{Order of the constants}\label{constants}
+First fix $s_0=0.55$. All moments below have exponents $s\le s_0<\frac7{12}$, and $2s_0=1.1$. By Lemma~\ref{link1} there is $C'\ge1$ such that for each $s\le s_0$, given all state phases,
+\begin{equation}\label{Cprime}\Ex\,\|(R_kD_k)^{\pm1}\|^s\le C'\qquad(k\ge3).\end{equation}
+Indeed $\|R_k^{\pm1}\|\le C/|b_k|$, and the bound for $s_0$ implies the bound for smaller $s$. $C'$ is an absolute constant.
+
+Then fix $\kappa_0$. Call a link \emph{good} if $\kappa(z)\ge\kappa_0$ for its two state vectors, and let $p_0$ be the probability that a link is not good. As $\kappa_0\to0$, $p_0\to0$. Choose $\kappa_0$ with $C'^4p_0<\frac12$.
+
+Then fix $C_0$, large in terms of $s_0$, $\kappa_0$, $p_0$ and $\rho$. So the notion ``typical'' depends on absolute constants only.
+
+Let $m$ be typical, $l_m=2\lceil C_0\log m\rceil$, $l=m-l_m$, $r=m+l_m$. A prime larger than $2l_m+4$ divides at most one integer in $[l-2,r+2]$. So, as in the proof of Lemma~\ref{private}, all vectors $e_j$, $l-2\le j\le r+2$, are independent with uniform phases. Let $\Lambda$ be the set of state sites in $[l,r]$; $l,m,r$ are state sites, as $l_m$ is even. We take $m$ large; for small $m$ \eqref{fixedenergy} is trivial.
+
+\emph{The event $\mathcal E_0$.} Let $\mathcal E_0$ be the event that some run of $\nu=\lfloor l_m/8\rfloor$ consecutive links in the window contains no good link. It depends on the state phases only. In a run, every second link has its own pair of state sites. So $\Pp(\mathcal E_0)\le2l_m\,p_0^{l_m/17}\le m^{-3}$, for $C_0$ large.
+
+\subsection{Reduction to the Green function}
+Let $J_\Lambda$ be the finite matrix cut out of $J_\chi$ by $\Lambda$, and $G=J_\Lambda^{-1}$. For $w$ in the domain of $J_\chi$
+\[w(m)=\sum_{n\in\Lambda}G(m,n)(J_\chi w)(n)-G(m,r)J_\chi(r,r+2)w(r+2)-G(m,l)J_\chi(l,l-2)w(l-2),\]
+and therefore
+\begin{equation}\label{four}|w(m)|\le\tau_m\|J_\chi w\|+B_m\|w\|,\quad\tau_m=\Bigl(\sum_{n\in\Lambda}|G(m,n)|^2\Bigr)^{1/2},\quad B_m=Cm^2\bigl(|G(m,r)|+|G(m,l)|\bigr).\end{equation}
+Take $w=P_\Omega\one_m$. Then $\|w\|^2=w(m)=\ip{\one_m}{P_\Omega\one_m}$ and $\|J_\chi w\|\le\Omega\|w\|$. So $\|w\|\le\Omega\tau_m+B_m$ and
+\begin{equation}\label{min}\ip{\one_m}{P_\Omega\one_m}\le\min\bigl(1,(\Omega\tau_m+B_m)^2\bigr).\end{equation}
+
+Let $\phi^L$ and $\phi^R$ be the solutions at energy zero, in the real gauge, with $\phi^L(l-2)=0$ and $\phi^R(r+2)=0$, and $X^L$, $X^R$ their vectors $(\phi,\eta)$. By \eqref{M} the number $(j-1)(X^L\wedge X^R)(j)$ does not depend on $j$. The usual formula for the inverse of a Jacobi matrix gives, for $n\le n'$ in $\Lambda$,
+\begin{equation}\label{Green}|G(n,n')|=\frac{|\phi^L(n)|\,|\phi^R(n')|}{2\sqrt{4nn'}\,(j-1)\,|(X^L\wedge X^R)(j)|}\le Cm^{-2}\,T(n,n'),\quad T(n,n')=\frac{|\phi^L(n)|\,|\phi^R(n')|}{|(X^L\wedge X^R)(j)|},\end{equation}
+where any $j\in\Lambda$ may be used; the choice changes $T$ by a factor of at most $2$. Put $T(n',n)=T(n,n')$. The estimates below show that $X^L\wedge X^R\ne0$, so that $J_\Lambda$ is invertible, almost surely outside $\mathcal E_0$.
+
+$X^L(j)$ depends on phases with index $\le j$ only. $X^R(j)$ depends on phases with index $\ge j$ only, because $(j-1)\eta(j)=(j+1)(|b_{j+1}|\phi(j+2)-\alpha_{j+1}\phi(j))$.
+
+\subsection{Two bounds}
+We write $\Ex[\,\cdot\,;\mathcal E_0^c]$ for the mean over the complement of $\mathcal E_0$.
+
+\begin{lemma}[Bound A]\label{A} Let $0<s\le s_0$. Then $\Ex[T(m,n)^s;\mathcal E_0^c]\le C$ for all $n\in\Lambda$, with $C$ independent of $m$ and $n$.\end{lemma}
+\begin{proof} By symmetry let $n\le m$. Let $k_2$ be the first good link to the right of $m$. Let $k_1$ be the last good link to the left of $n$ if $n\ge m-l_m/2$ (case 1), and the first good link to the right of $n$ if $n<m-l_m/2$ (case 2). Outside $\mathcal E_0$ both exist in the window, and $k_1<k_2$. They depend on the state phases only. Fix all state phases.
+
+Let $a$ be the unit vector in the direction of $D_{k_1}X^L(k_1-1)$ and $c$ that of $X^R(k_2+1)$. Neither depends on $e_{k_1}$ or $e_{k_2}$. Let $Q_2$ be the product of the matrices $R_kD_k$ over the links strictly between $k_1$ and $k_2$, $Q_1$ the product over the links strictly between $k_1$ and $n$ (in either order), and $Q_3$ the product over the links strictly between $m$ and $k_2$. Then
+\[X^L(k_1+1)=\frac{|D_{k_1}X^L(k_1-1)|}{|b_{k_1}|}\,\Rt_{k_1}a,\qquad X^R(k_2-1)=\frac{|X^R(k_2+1)|}{|b_{k_2}|}\,D_{k_2}^{-1}\Rs_{k_2}c .\]
+In case 1, $|\phi^L(n)|\le\|Q_1\||X^L(k_1+1)|$. In case 2, $|\phi^L(n)|\le\|Q_1^{-1}\||X^L(k_1-1)|$. On the right, $|\phi^R(m)|\le\|Q_3^{-1}\||X^R(k_2-1)|$. We use \eqref{Green} with $j=k_2-1$, where $X^L(k_2-1)=Q_2X^L(k_1+1)$. The factors $|b|$ cancel, or a factor $|b_{k_1}|\le6$ remains. So, with $\det Q_2\ge\frac12$,
+\begin{equation}\label{T}T(m,n)\le\frac{C\,\|Q_1^{\pm1}\|\,\|Q_3^{-1}\|}{|\Rt_{k_1}a\wedge N\,\Rs_{k_2}c|},\qquad N=Q_2^{-1}D_{k_2}^{-1} .\end{equation}
+The matrices $N$, $Q_1$, $Q_3$ do not depend on $e_{k_1}$, $e_{k_2}$. Average over $e_{k_1}$ with \eqref{key}: the $s$-th power of $1/|\cdots|$ becomes at most $C|N\Rs_{k_2}c|^{-s}$. For each $2\times2$ matrix $N$ there is a unit vector $p$ with $|Ny|\ge\|N\||y\wedge p|$ for all $y$. So averaging over $e_{k_2}$ with \eqref{key} gives
+\begin{equation}\label{five}\Ex_{e_{k_1},e_{k_2}}T(m,n)^s\le C\,\|Q_1^{\pm1}\|^s\,\|Q_3^{-1}\|^s\,\|N\|^{-s},\qquad\|N\|\ge1,\end{equation}
+the last because $\det N\ge1$. Let $j_1,j_3$ be the numbers of links in $Q_1$, $Q_3$. All these links are not good, and they are different from each other. Averaging over their phases, with \eqref{Cprime}, gives at most $CC'^{\,j_1+j_3}$. Among them there are $\lfloor j_1/2\rfloor+\lfloor j_3/2\rfloor$ links with disjoint pairs of state sites. So the mean over the state phases is at most $C\sum_{j_1,j_3}C'^{\,j_1+j_3}p_0^{\lfloor j_1/2\rfloor+\lfloor j_3/2\rfloor}$, which converges.\end{proof}
+
+\begin{lemma}[Bound B]\label{BB} Let $s\in\{\frac14,s_0\}$. If $C_0$ is large enough, $\Ex[T(m,r)^s;\mathcal E_0^c]\le m^{-3}$ and $\Ex[T(l,m)^s;\mathcal E_0^c]\le m^{-3}$ for large $m$.\end{lemma}
+\begin{proof} By symmetry consider $T(m,r)$. Let $k_1$ be the last good link to the left of $m$, and $k_2$ the last good link to the left of $r$. Outside $\mathcal E_0$ we have $k_2>r-l_m/4$. Let $Q_1$ be the product over the links strictly between $k_1$ and $m$, $Q_3$ the product over the links strictly between $k_2$ and $r$, and $Q_2$ and $N$ as before. Here $|\phi^R(r)|\le\|Q_3\||X^R(k_2+1)|$. As in \eqref{five}
+\[\Ex_{e_{k_1},e_{k_2}}T(m,r)^s\le C\,\|Q_1\|^s\,\|Q_3\|^s\,\|N\|^{-s}.\]
+$Q_2$ contains the links of $Q_1$. So we fix the state phases, and also the link phases of $Q_1$ and of $Q_3$. We have $\|N\|\ge\|Q_2^{-1}\|\ge\|g_{k_2-2}\cdots g_{k_1+2}\|$, because $\|D_{k_2}\|=1$, and the scalar factors between $D_k$ and $\Dh_k$ are at most $1$. By Lemma~\ref{norms}, where the fixed matrices contribute factors $1$, and by Jensen's inequality,
+\[\Ex\bigl[\|N\|^{-s}\,\big|\,\text{states},Q_1,Q_3\bigr]\le\prod_{m<k<r-l_m/4}\rho_k^s,\qquad\rho_k=\rho(e_{k-1},e_{k+1}) .\]
+Now average over the link phases of $Q_1,Q_3$, and then over the state phases with the Cauchy--Schwarz inequality:
+\[\Ex[T(m,r)^s;\mathcal E_0^c]\le C\Bigl(\Ex\prod_{m<k<r-l_m/4}\rho_k^{2s}\Bigr)^{1/2}\Bigl(\sum_{j_1,j_3}C'^{\,2(j_1+j_3)}p_0^{\lfloor j_1/2\rfloor+\lfloor j_3/2\rfloor}\Bigr)^{1/2}.\]
+The last sum converges since $C'^4p_0<\frac12$. In the product keep every second link only. These have disjoint pairs of state sites, so the first mean is at most $(\Ex\rho^{2s})^{l_m/6}$ for large $m$, and $\Ex\rho^{2s}<1$ by Lemma~\ref{gap}. For $C_0$ large the result is at most $m^{-3}$.\end{proof}
+
+\subsection{Proof of Theorem~\ref{volume}}
+We have $\min(1,x^2)\le x^{s_0}$ for $x\ge0$, and $(\sum x_n)^{s_0}\le\sum x_n^{s_0}$ for $x_n\ge0$. By \eqref{min}, \eqref{four}, \eqref{Green} and Lemmas \ref{A} and \ref{BB}
+\begin{multline*}\Ex\,\ip{\one_m}{P_\Omega\one_m}\le\Pp(\mathcal E_0)+C_\Omega\,m^{-2s_0}\sum_{n\in\Lambda}\Ex[T(m,n)^{s_0};\mathcal E_0^c]\\+C\,\Ex[T(m,r)^{s_0}+T(l,m)^{s_0};\mathcal E_0^c]\le C_\Omega\,(1+\log m)\,m^{-2s_0}.\end{multline*}
+This is \eqref{fixedenergy}.
+
+Let $\Psi_0\in\cD$, first with $\lambda_1,\lambda_2$ in one pair of cosets of $\Gamma$, and let $c_a$ be its finitely many values. Then $\|\widehat\Psi_0^{(\chi)}\|\le\sum_a|c_a|$ for all $\chi$. Put $\Psi'=P_\Omega\Psi_0$, where $P_\Omega$ is now the spectral projection of $J$. The weight of $f_T(\Theta)\Psi'$ at $v=2m$ is, by Parseval's identity,
+\[\Ex\,\bigl|\ip{\one_m}{f_T(\tfrac{\pi G}2J_\chi)P_\Omega\widehat\Psi_0^{(\chi)}}\bigr|^2\le\Bigl(\sum_a|c_a|\Bigr)^2\,\Ex\,\|P_\Omega\one_m\|^2=\Bigl(\sum_a|c_a|\Bigr)^2\,\Ex\,\ip{\one_m}{P_\Omega\one_m} .\]
+By \eqref{fixedenergy} the sum over all typical $m>R/2$ is $O(R^{-0.1}\log R)$, uniformly in $T$. A general $\Psi_0\in\cD$ is a finite sum of such functions. The vectors $\Psi'$ are dense in the Hilbert space, and $\|f_T(\Theta)(\Psi-\Psi')\|\le\|\Psi-\Psi'\|$. So the statement holds for every $\Psi$.\qed
+
+\subsection{Proof of Theorem~\ref{ac}}
+\emph{Cutting the chain.} By Lemma~\ref{smooth} there is, for each large $j$, a typical state site $m_j\in[2^j,\frac32\,2^j]$. Let $J'$ be the matrix $J_\chi$ without the entries between $m_j$ and $m_j+2$, for all these $j$. Then $J_\chi=J'+\sum_jC_j$ on finitely supported sequences, where $C_j$ has rank $2$ and norm $O(m_j^2)$. $J'$ is a direct sum of finite Hermitian matrices. So it is essentially self-adjoint, and its closure has pure point spectrum. For $g=(J'-i)f$ with $f$ of finite support
+\[(J_\chi-i)^{-1}g-(J'-i)^{-1}g=-\sum_j(J_\chi-i)^{-1}C_j(J'-i)^{-1}g .\]
+These $g$ are dense. So the difference of the resolvents is of trace class if
+\begin{equation}\label{series}\sum_jm_j^2\Bigl(\|(J_\chi-i)^{-1}\one_{m_j}\|\,\|(J'+i)^{-1}\one_{m_j+2}\|+\|(J_\chi-i)^{-1}\one_{m_j+2}\|\,\|(J'+i)^{-1}\one_{m_j}\|\Bigr)<\infty .\end{equation}
+
+\emph{The four norms.} Let $\|g\|=1$ and $w=(J_\chi\pm i)^{-1}g$. Then $\|w\|\le1$ and $\|J_\chi w\|\le1$, and \eqref{four} gives
+\begin{equation}\label{res}\|(J_\chi\mp i)^{-1}\one_m\|\le\tau_m+B_m .\end{equation}
+Replace $l_m$ by $l_m-2$ in the definition of the windows. Then the phases in the windows around $m_j$ and around $m_j+2$ are all independent, because $m_j$ is typical. For $J'$ we use the one-sided windows $[m_j-l_m+2,\,m_j]$ and $[m_j+2,\,m_j+l_m]$. There \eqref{res} holds with a boundary term at the far end only. We claim that in all four cases, with $s=\frac14$,
+\begin{equation}\label{claim}\Ex\bigl[(\tau+B)^s;\mathcal E_0^c\bigr]\le C\,(1+\log m_j)\,m_j^{-2s},\end{equation}
+where $\tau+B$ is the right side of \eqref{res} for the window in question.
+
+For $J_\chi$ this follows from Lemmas \ref{A} and \ref{BB}, as in the proof of Theorem~\ref{volume}.
+
+For $J'$ consider the window with right end $m=m_j$ and left end $l$; the other one is symmetric. Here $\phi^R(m+2)=0$, so $X^R(m)$ is proportional to $\bigl(1,-\frac{m+1}{m-1}\alpha_{m+1}\bigr)$. This vector does not depend on link phases to the left of $m$. Let $\hat c$ be its unit vector. Let $k_1$ be the last good link to the left of $m$, and $Q''$ the product over the links between $k_1$ and $m$.
+
+\emph{(i) $n$ to the right of $k_1$.} Let $Q'$ be the product over the links between $k_1$ and $n$. Then, with $j=m$ in \eqref{Green},
+\[T(n,m)\le\frac{C\,\|Q'\|}{|Q''\Rt_{k_1}a\wedge\hat c|}\le\frac{C\,\|Q'\|}{|\Rt_{k_1}a\wedge Q''^{-1}\hat c|} .\]
+As $|Q''^{-1}\hat c|\ge\|Q''\|^{-1}$, averaging over $e_{k_1}$ with \eqref{key} gives at most $C\|Q'\|^s\|Q''\|^s$. Here $Q'$ is a part of $Q''$. By the Cauchy--Schwarz inequality and \eqref{Cprime} with the exponent $2s=\frac12$, the mean of $\|Q'\|^s\|Q''\|^s$ over the link phases is at most $C'^{\,j_1}$, where $j_1$ is the number of links in $Q''$. These are not good, and the mean over the state phases converges as before.
+
+\emph{(ii) $n$ to the left of $k_1$.} Let $k_0$ be the last good link to the left of $n$ if $n\ge m-l_m/2$, and the first good link to the right of $n$ otherwise. Outside $\mathcal E_0$ we have $k_0<k_1$. Let $Q'$ be the product over the links between $k_0$ and $n$, $Q_2$ the product over the links strictly between $k_0$ and $k_1$, and $c'$ the unit vector in the direction of $Q''^{-1}\hat c$, which is the direction of $X^R(k_1+1)$. As $|\phi^R(m)|\le\|Q''\||X^R(k_1+1)|$, we get as in \eqref{T}
+\[T(n,m)\le\frac{C\,\|Q'^{\pm1}\|\,\|Q''\|}{|\Rt_{k_0}a\wedge Q_2^{-1}D_{k_1}^{-1}\Rs_{k_1}c'|},\]
+and we proceed as in Lemma~\ref{A}. For $n=l$ we proceed as in Lemma~\ref{BB}, which gives the bound $m^{-3}$ for the boundary term. This proves \eqref{claim}.
+
+\emph{End.} By \eqref{claim} and Markov's inequality, the probability that one of the four norms in \eqref{series} exceeds $m_j^{-7/4}$ is at most
+\[\Pp(\mathcal E_0)+C(1+\log m_j)\,m_j^{-2s+7s/4}\le m_j^{-3}+C(1+\log m_j)\,m_j^{-1/16},\]
+up to a constant factor. This is summable over $j$, because $m_j\ge2^j$. By the Borel--Cantelli lemma, for almost every $\chi$ the terms of \eqref{series} are at most $2m_j^{2-7/2}=2m_j^{-3/2}$ for all large $j$, and the series converges. By the Kuroda--Birman theorem \cite[Theorem XI.9]{RS3} the absolutely continuous parts of $J_\chi$ and $J'$ are unitarily equivalent, and $J'$ has none.\qed
+
+\section{Programs}\label{programs}
+The proofs above are by hand. The programs, in the folder \texttt{programs} of the repository, test identities; no theorem depends on them.
+
+\emph{Exact arithmetic} (\texttt{check\_exact.py}, rational and Gaussian rational numbers). The program takes \cite[(3.35)--(3.37)]{AWE} as printed and tests: symmetry in the sectors $\eps=0$ and $\eps=2$ (5364 matrix entries); the one link with opposite signs for $\eps=\frac12,1,\frac32,\frac75$; the agreement of \cite[(3.35)]{AWE} with \cite[(3.21)]{AWE} at 60 random points; the same symmetry tests for \cite[(3.21)]{AWE} on all of $\R^3$, for $v=2,4,\frac12$; the formula \eqref{Jchi} for 128 values of $v$ and a random $\chi$ with exact values; the transfer matrices \eqref{M}, the formulas \eqref{Delta} and \eqref{trace} and the expansion in Lemma~\ref{link1} at 58 links; and the Green function \eqref{Green} for cut matrices with 5 sites. Three controls use a wrong coefficient, a missing term and a wrong sign, and the program must notice them.
+
+\emph{Numerical illustration} (\texttt{illustration.py}, floating point, random samples; not a proof). In a sample of 4000 products of 60 links with independent random phases, $\log\|Q\|$ grows by about $0.42$ per link, and the mean of $\|Q\|^{-1}$ falls by a factor of about $e^{-0.24}$ per link. For three random multiplicative $\chi$ and $\eps=0$ the product of the matrices $R_kD_k$ from $m=1000$ to $m=8000$ has $\log\|Q\|$ between $1424$ and $1452$. For the smooth characters $\chi_1(x)=x^{0.7i}$, $\chi_2(x)=x^{0.21i}$ of Theorem~\ref{cont} it is $5.1$. So in these samples the fibres of the two Hilbert spaces behave very differently.
+
+\section*{Use of artificial intelligence, and status}
+Artificial intelligence was used for assistance. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and the proofs have not been checked in a proof assistant such as Lean.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{AM} M.~Aizenman, S.~Molchanov, Localization at large disorder and at extreme energies: an elementary derivation, Commun.\ Math.\ Phys.\ 157 (1993) 245--278.
+\bibitem{Ak} N.~I.~Akhiezer, The Classical Moment Problem and Some Related Questions in Analysis, Oliver and Boyd 1965; reprinted by SIAM 2020.
+\bibitem{AEO} A.~Ashtekar, B.~Elizaga Navascu\'es, J.~Olmedo, Loop quantum cosmology: a review of the current status, arXiv:2612.10143 (2026).
+\bibitem{AS} A.~Ashtekar, P.~Singh, Loop quantum cosmology: a status report, Class.\ Quantum Grav.\ 28 (2011) 213001, arXiv:1108.0893.
+\bibitem{AWE} A.~Ashtekar, E.~Wilson-Ewing, Loop quantum cosmology of Bianchi type I models, Phys.\ Rev.\ D 79 (2009) 083535, arXiv:0903.3397. Equation numbers are those of the arXiv version.
+\bibitem{CK} A.~Corichi, A.~Karami, Loop quantum cosmology of $k=1$ FLRW: effects of inverse volume corrections, Class.\ Quantum Grav.\ 31 (2014) 035008, arXiv:1307.7189.
+\bibitem{CK2} A.~Corichi, A.~Karami, Loop quantum cosmology of Bianchi IX: inclusion of inverse triad corrections, Int.\ J.\ Mod.\ Phys.\ D 25 (2016) 1642011, arXiv:1605.01383.
+\bibitem{ENMM} B.~Elizaga Navascu\'es, G.~A.~Mena Marug\'an, Hybrid loop quantum cosmology: an overview, Front.\ Astron.\ Space Sci.\ 8 (2021) 624824, arXiv:2011.04559.
+\bibitem{F} H.~Furstenberg, Noncommuting random products, Trans.\ Amer.\ Math.\ Soc.\ 108 (1963) 377--428.
+\bibitem{KL} W.~Kami\'nski, J.~Lewandowski, The flat FRW model in LQC: the self-adjointness, Class.\ Quantum Grav.\ 25 (2008) 035001, arXiv:0709.3120.
+\bibitem{KP} W.~Kami\'nski, T.~Paw\l owski, The LQC evolution operator of FRW universe with positive cosmological constant, Phys.\ Rev.\ D 81 (2010) 024014, arXiv:0912.0162.
+\bibitem{KoP} J.~Kozicki, T.~Paw\l owski, Integral Hilbert spaces and the dynamics of loop quantum cosmos, Phys.\ Rev.\ D 114 (2026) 106005, arXiv:2608.02798.
+\bibitem{MMP} M.~Mart\'in-Benito, G.~A.~Mena Marug\'an, T.~Paw\l owski, Loop quantization of vacuum Bianchi I cosmology, Phys.\ Rev.\ D 78 (2008) 064008, arXiv:0804.3157.
+\bibitem{MMW} M.~Mart\'in-Benito, G.~A.~Mena Marug\'an, E.~Wilson-Ewing, Hybrid quantization: from Bianchi I to the Gowdy model, Phys.\ Rev.\ D 82 (2010) 084012, arXiv:1006.2369.
+\bibitem{Ra} R.~A.~Rankin, The difference between consecutive prime numbers, J.\ London Math.\ Soc.\ 13 (1938) 242--247.
+\bibitem{RS} M.~Reed, B.~Simon, Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness, Academic Press 1975.
+\bibitem{RS3} M.~Reed, B.~Simon, Methods of Modern Mathematical Physics III: Scattering Theory, Academic Press 1979.
+\bibitem{SS} B.~Simon, T.~Spencer, Trace class perturbations and the absence of absolutely continuous spectra, Commun.\ Math.\ Phys.\ 125 (1989) 113--125.
+\bibitem{T} G.~Teschl, Jacobi Operators and Completely Integrable Nonlinear Lattices, Mathematical Surveys and Monographs 72, American Mathematical Society 2000.
+\bibitem{V} A.~D.~Virtser, On products of random matrices and operators, Theory Probab.\ Appl.\ 24 (1980) 367--377.
+\end{thebibliography}
+\end{document}

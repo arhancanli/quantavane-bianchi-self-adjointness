@@ -1,0 +1,46 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# "shell: bash" runs every step with -e and -o pipefail. run_and_check.sh requires the line "RESULT ALL CHECKS PASSED" in the
+# whole output of a program, exactly one line that begins with RESULT, and no line with FAILED or VIOLATION.
+jobs:
+  exact:
+    name: Exact arithmetic
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Identities used in the proofs
+        run: ./run_and_check.sh python3 check_exact.py
+      - name: The same program with one wrong coefficient must not pass
+        run: ./control.sh
+  illustration:
+    name: Numerical illustration (not a proof)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy
+      - name: Growth of products of transfer matrices
+        run: |
+          python3 illustration.py 2>&1 | tee illustration.txt
+          test "$(grep -c '^RESULT' illustration.txt)" = 1
+          grep -qx 'RESULT ILLUSTRATION FINISHED' illustration.txt
